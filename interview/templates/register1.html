@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Registration</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#2c3e50,#4ca1af);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.register-box{
+    background:white;
+    padding:40px;
+    width:380px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:4px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#2c3e50;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:4px;
+    font-size:16px;
+}
+
+button:hover{
+    background:#1b2a38;
+}
+
+.link{
+    margin-top:15px;
+}
+
+.error{
+    color:red;
+    font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="register-box">
+
+<h2>Teacher Registration</h2>
+
+{% if error %}
+<p class="error">{{error}}</p>
+{% endif %}
+
+<form method="post">
+
+{% csrf_token %}
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<input type="text" name="username" placeholder="Create Username" required>
+
+<input type="password" name="password" placeholder="Create Password" required>
+
+<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+<button type="submit">Create Teacher Account</button>
+
+</form>
+
+<div class="link">
+<a href="/teacher-login/">Already have an account? Login</a>
+</div>
+
+</div>
+
+</body>
+</html>

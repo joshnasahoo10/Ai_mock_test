@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Leaderboard | Skill Analyzer</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#1f4037,#99f2c8);
+min-height:100vh;
+}
+
+/* Header */
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+color:white;
+}
+
+.header h1{
+font-size:26px;
+}
+
+.logout-btn{
+background:#ff4d4d;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.logout-btn:hover{
+background:#cc0000;
+}
+
+/* Container */
+.container{
+max-width:800px;
+margin:30px auto;
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+/* Table */
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th, td{
+padding:12px;
+text-align:center;
+}
+
+th{
+background:#1f4037;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+/* Top ranks highlight */
+tr:first-child{
+background:#ffd700 !important;
+font-weight:bold;
+}
+
+tr:nth-child(2){
+background:#c0c0c0 !important;
+}
+
+tr:nth-child(3){
+background:#cd7f32 !important;
+}
+
+/* Buttons */
+.back-btn{
+margin-top:20px;
+padding:10px 25px;
+border:none;
+background:#1f4037;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+.back-btn:hover{
+background:#14532d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+<h1>🏆 Leaderboard</h1>
+
+<a href="/logout/">
+<button class="logout-btn">Logout</button>
+</a>
+</div>
+
+<div class="container">
+
+<h2>Top Students Performance</h2>
+
+<table>
+
+<tr>
+<th>Rank</th>
+<th>Student</th>
+<th>Score</th>
+</tr>
+
+{% for r in results %}
+
+<tr>
+<td>{{forloop.counter}}</td>
+<td>{{r.username}}</td>
+<td>{{r.score}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="/dashboard/">
+<button class="back-btn">⬅ Back to Dashboard</button>
+</a>
+
+</div>
+
+</body>
+</html>
